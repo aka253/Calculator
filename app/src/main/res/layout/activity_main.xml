@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/calculator_bg"
+    tools:context=".MainActivity">
+
+    <!-- Windows Desktop Title Bar -->
+    <LinearLayout
+        android:id="@+id/windowTitleBar"
+        android:layout_width="0dp"
+        android:layout_height="36dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/ivAppIcon"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_calculator_app"
+            android:contentDescription="@string/window_title" />
+
+        <TextView
+            android:id="@+id/tvWindowTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/window_title"
+            android:textSize="13sp"
+            android:textColor="@color/text_primary"
+            android:layout_marginStart="8dp" />
+
+        <ImageButton
+            android:id="@+id/btnMinimize"
+            android:layout_width="36dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_window_minimize"
+            android:scaleType="centerInside"
+            android:contentDescription="@string/minimize_desc" />
+
+        <ImageButton
+            android:id="@+id/btnMaximize"
+            android:layout_width="36dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_window_maximize"
+            android:scaleType="centerInside"
+            android:contentDescription="@string/maximize_desc" />
+
+        <ImageButton
+            android:id="@+id/btnClose"
+            android:layout_width="36dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_window_close"
+            android:scaleType="centerInside"
+            android:contentDescription="@string/close_desc" />
+    </LinearLayout>
+
+    <!-- Standard Mode Header Bar -->
+    <LinearLayout
+        android:id="@+id/headerBar"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        app:layout_constraintTop_toBottomOf="@id/windowTitleBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnMenu"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_menu"
+            android:contentDescription="@string/menu_desc" />
+
+        <TextView
+            android:id="@+id/tvMode"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/mode_standard"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_primary"
+            android:layout_marginStart="8dp" />
+
+        <ImageButton
+            android:id="@+id/btnHistory"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_history"
+            android:contentDescription="@string/history_desc" />
+    </LinearLayout>
+
+    <!-- Display Area -->
+    <LinearLayout
+        android:id="@+id/displayLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="end|bottom"
+        android:padding="16dp"
+        app:layout_constraintTop_toBottomOf="@id/headerBar"
+        app:layout_constraintBottom_toTopOf="@id/memoryBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvExpression"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/text_secondary"
+            android:textSize="18sp"
+            android:maxLines="1"
+            android:ellipsize="start" />
+
+        <TextView
+            android:id="@+id/tvResult"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/zero_text"
+            android:textColor="@color/text_primary"
+            android:textSize="48sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="start" />
+    </LinearLayout>
+
+    <!-- Memory Bar (Under results) -->
+    <LinearLayout
+        android:id="@+id/memoryBar"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:weightSum="6"
+        app:layout_constraintTop_toBottomOf="@id/displayLayout"
+        app:layout_constraintBottom_toTopOf="@id/keypadLayout"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <Button
+            android:id="@+id/btnMc"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/mem_mc"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:enabled="false" />
+
+        <Button
+            android:id="@+id/btnMr"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/mem_mr"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:enabled="false" />
+
+        <Button
+            android:id="@+id/btnMPlus"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/mem_m_plus"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnMMinus"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/mem_m_minus"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnMs"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/mem_ms"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnMv"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/mem_m_dropdown"
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp"
+            android:enabled="false" />
+    </LinearLayout>
+
+    <!-- Keypad Layout (6 rows x 4 columns using LinearLayouts) -->
+    <LinearLayout
+        android:id="@+id/keypadLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="4dp"
+        app:layout_constraintTop_toBottomOf="@id/memoryBar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Row 1 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:orientation="horizontal" android:weightSum="4">
+            <Button android:id="@+id/btnPercent" style="@style/CalculatorButtonStyle" android:text="@string/btn_percent" />
+            <Button android:id="@+id/btnCe" style="@style/CalculatorButtonStyle" android:text="@string/btn_ce" />
+            <Button android:id="@+id/btnC" style="@style/CalculatorButtonStyle" android:text="@string/btn_c" />
+            <Button android:id="@+id/btnBackspace" style="@style/CalculatorButtonStyle" android:text="@string/btn_backspace" />
+        </LinearLayout>
+
+        <!-- Row 2 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:orientation="horizontal" android:weightSum="4">
+            <Button android:id="@+id/btnReciprocal" style="@style/CalculatorButtonStyle" android:text="@string/btn_reciprocal" />
+            <Button android:id="@+id/btnSquare" style="@style/CalculatorButtonStyle" android:text="@string/btn_square" />
+            <Button android:id="@+id/btnSqrt" style="@style/CalculatorButtonStyle" android:text="@string/btn_sqrt" />
+            <Button android:id="@+id/btnDivide" style="@style/CalculatorButtonStyle" android:text="@string/btn_divide" />
+        </LinearLayout>
+
+        <!-- Row 3 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:orientation="horizontal" android:weightSum="4">
+            <Button android:id="@+id/btn7" style="@style/CalculatorButtonStyle" android:text="@string/btn_7" />
+            <Button android:id="@+id/btn8" style="@style/CalculatorButtonStyle" android:text="@string/btn_8" />
+            <Button android:id="@+id/btn9" style="@style/CalculatorButtonStyle" android:text="@string/btn_9" />
+            <Button android:id="@+id/btnMultiply" style="@style/CalculatorButtonStyle" android:text="@string/btn_multiply" />
+        </LinearLayout>
+
+        <!-- Row 4 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:orientation="horizontal" android:weightSum="4">
+            <Button android:id="@+id/btn4" style="@style/CalculatorButtonStyle" android:text="@string/btn_4" />
+            <Button android:id="@+id/btn5" style="@style/CalculatorButtonStyle" android:text="@string/btn_5" />
+            <Button android:id="@+id/btn6" style="@style/CalculatorButtonStyle" android:text="@string/btn_6" />
+            <Button android:id="@+id/btnSubtract" style="@style/CalculatorButtonStyle" android:text="@string/btn_subtract" />
+        </LinearLayout>
+
+        <!-- Row 5 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:orientation="horizontal" android:weightSum="4">
+            <Button android:id="@+id/btn1" style="@style/CalculatorButtonStyle" android:text="@string/btn_1" />
+            <Button android:id="@+id/btn2" style="@style/CalculatorButtonStyle" android:text="@string/btn_2" />
+            <Button android:id="@+id/btn3" style="@style/CalculatorButtonStyle" android:text="@string/btn_3" />
+            <Button android:id="@+id/btnAdd" style="@style/CalculatorButtonStyle" android:text="@string/btn_add" />
+        </LinearLayout>
+
+        <!-- Row 6 -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:orientation="horizontal" android:weightSum="4">
+            <Button android:id="@+id/btnSign" style="@style/CalculatorButtonStyle" android:text="@string/btn_sign" />
+            <Button android:id="@+id/btn0" style="@style/CalculatorButtonStyle" android:text="@string/btn_0" />
+            <Button android:id="@+id/btnDecimal" style="@style/CalculatorButtonStyle" android:text="@string/btn_decimal" />
+            <Button android:id="@+id/btnEquals" style="@style/CalculatorEqualsButtonStyle" android:text="@string/btn_equals" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- History Dim Overlay (Medium Grey matching Image 2 background) -->
+    <View
+        android:id="@+id/vHistoryDimOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#D0C0C0C0"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/memoryBar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- History Panel Overlay (White card with rounded top corners, matching Image 2) -->
+    <LinearLayout
+        android:id="@+id/historyPanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:background="@drawable/bg_history_panel"
+        android:visibility="gone"
+        android:paddingTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/memoryBar"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ListView
+            android:id="@+id/listViewHistory"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:divider="@null"
+            android:dividerHeight="0dp" />
+
+        <TextView
+            android:id="@+id/tvEmptyHistory"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:text="@string/history_empty"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp" />
+
+        <!-- Delete History Button in Bottom Right (matching Image 2) -->
+        <ImageButton
+            android:id="@+id/btnClearHistory"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="end"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_delete"
+            android:contentDescription="@string/clear_history" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

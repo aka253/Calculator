@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ShapeAppearance.CalculatorButton" parent="">
+        <item name="cornerSize">6dp</item>
+    </style>
+
+    <style name="CalculatorButtonStyle" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:backgroundTint">@color/button_bg</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="rippleColor">@color/button_pressed</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.CalculatorButton</item>
+    </style>
+
+    <style name="CalculatorEqualsButtonStyle" parent="Widget.Material3.Button">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:backgroundTint">@color/button_equals_bg</item>
+        <item name="android:textColor">@color/button_equals_text</item>
+        <item name="android:textSize">18sp</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.CalculatorButton</item>
+    </style>
+</resources>
